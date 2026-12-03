@@ -23,7 +23,7 @@ knitr::opts_chunk$set(echo = TRUE, warnings=FALSE, crop = NULL)
 
 To illustrate how to perform a multiple imputation using `mice` we start loading both `rexposome` and `mice` libraries.
 
-```{r, message=FALSE}
+```{r load_libraries, message=FALSE}
 library(rexposome)
 library(mice)
 ```
@@ -220,7 +220,7 @@ ex_3
 
 The interesting point on working with multiple imputations is to test the association of the different version of the exposures with a target phenotype. `rexposome` implements the method `exwas` to be used with an `imExposomeSet`.
 
-```{r exwas, warning=FALSE, message=FALSE, warning=FALSE}
+```{r exwas, warning=FALSE, message=FALSE}
 as_iew <- exwas(ex_imp, formula = blood_pre~sex+age, family = "gaussian")
 as_iew
 ```
