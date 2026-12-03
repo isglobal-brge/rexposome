@@ -58,9 +58,11 @@ exposures <- file.path(path, "exposures.csv")
 ee <- read.csv(exposures, header=TRUE)
 pp <- read.csv(phenotype, header=TRUE)
 # Create fake dataset with exposures and phenotypes combined
-data <- cbind(ee, pp)
+data <- cbind(ee[, -1], pp[, -1])
+rownames(data) <- ee$idnum
 
-loadExposome_plain <- function(data, data_id = "idnum",
-pheno_cols = c("rhinitis", "wheezing", "sex", "age", "cbmi", "blood_pre", "whistling_chest","flu"))
+es <- loadExposome_plain(data, data_id = "idnum",
+    pheno_cols = c("rhinitis", "wheezing", "sex", "age", "cbmi", "blood_pre",
+                   "whistling_chest", "flu", "birthdate"))
 
 }
